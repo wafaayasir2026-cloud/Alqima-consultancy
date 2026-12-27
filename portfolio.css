@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ALQIMA — Portfolio page (portfolio.html)
+   ========================================================================== */
+
+.portfolio-banner {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  padding: clamp(3.5rem, 7vw, 6rem) max(5%, calc((100% - 1200px) / 2));
+  background:
+    radial-gradient(50% 90% at 90% 0%, rgba(42, 157, 166, .45), transparent 60%),
+    radial-gradient(40% 70% at 0% 100%, rgba(246, 118, 8, .25), transparent 60%),
+    linear-gradient(160deg, var(--ink), var(--teal-900));
+}
+.portfolio-banner::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+}
+.portfolio-banner h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.035em; color: #fff; margin-bottom: 1rem; }
+.portfolio-banner p { max-width: 46rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #C9DCE0; }
+
+/* ---------- Profile ---------- */
+.profile {
+  width: min(1200px, 90%); margin: clamp(3rem, 7vw, 5.5rem) auto;
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+}
+.profile-card {
+  position: relative; overflow: hidden; color: #fff;
+  padding: clamp(1.8rem, 3vw, 2.6rem); border-radius: var(--radius-l);
+  background: linear-gradient(145deg, var(--teal-900), var(--ink)); box-shadow: var(--shadow-m);
+}
+.profile-card::after { content: ""; position: absolute; width: 240px; height: 240px; right: -90px; bottom: -100px; border-radius: 50%; background: radial-gradient(circle, rgba(252, 147, 31, .5), transparent 70%); }
+.profile-name { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.1; margin-bottom: 1rem; }
+.profile-role { position: relative; z-index: 1; color: var(--orange-light); font-weight: 700; line-height: 1.7; margin-bottom: 1rem; }
+.profile-loc { position: relative; z-index: 1; color: #B8CED2; margin-bottom: 1.3rem; }
+.profile-link { position: relative; z-index: 1; display: inline-block; font-weight: 700; color: #fff; border-bottom: 2px solid var(--orange); }
+.profile-link:hover { color: var(--orange-light); }
+.profile-text h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1.2rem; }
+.profile-text p { color: var(--text-soft); max-width: 64ch; margin-bottom: 1.1rem; }
+
+/* ---------- Sectors & training ---------- */
+.expertise {
+  width: min(1200px, 90%); margin: 0 auto clamp(3rem, 7vw, 5.5rem);
+  padding: clamp(2rem, 4vw, 3.4rem); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-s);
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4vw, 3.5rem);
+}
+.expertise h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 1.2rem; }
+.sector-list { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; }
+.sector-list li { padding: .55rem 1.05rem; font-size: .95rem; font-weight: 700; color: var(--teal-900); background: rgba(42, 157, 166, .1); border: 1px solid rgba(28, 124, 132, .25); border-radius: 999px; }
+.training-list { list-style: none; display: grid; gap: .7rem; }
+.training-list li { position: relative; padding-left: 1.5rem; color: var(--text); }
+.training-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); transform: rotate(45deg); }
+
+/* ---------- Case studies ---------- */
+.cases { width: min(1000px, 90%); margin: 0 auto clamp(3rem, 7vw, 5.5rem); }
+.cases-head h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 1rem; }
+.cases-head p { color: var(--text-soft); max-width: 70ch; padding: 1rem 1.2rem; border-left: 4px solid var(--orange); background: rgba(246, 118, 8, .06); border-radius: 0 var(--radius-s) var(--radius-s) 0; font-size: .98rem; }
+.cases-list { display: grid; gap: 1rem; margin-top: 2.2rem; }
+
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow-s); overflow: hidden; transition: border-color .25s var(--ease), box-shadow .25s var(--ease); }
+.case[open] { border-color: var(--orange); box-shadow: var(--shadow-m); }
+.case summary { list-style: none; cursor: pointer; position: relative; display: grid; gap: .3rem; padding: 1.5rem 4.2rem 1.5rem 1.7rem; }
+.case summary::-webkit-details-marker { display: none; }
+.case-meta { font-size: .82rem; font-weight: 700; color: var(--orange); }
+.case-title { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; color: var(--teal-900); line-height: 1.2; letter-spacing: -.015em; }
+.case-context { font-size: .95rem; color: var(--text-soft); }
+.case-toggle { position: absolute; right: 1.4rem; top: 50%; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: rgba(246, 118, 8, .12); }
+.case-toggle::before, .case-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--orange); transition: transform .3s var(--ease); }
+.case-toggle::after { transform: rotate(90deg); }
+.case[open] .case-toggle::after { transform: rotate(0); }
+.case summary:hover .case-title { color: var(--orange); }
+
+.case-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; padding: .4rem 1.7rem 1.8rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.case-block h4 { font-size: .95rem; color: var(--teal-600); margin-bottom: .5rem; font-family: var(--font-body); letter-spacing: 0; font-weight: 800; }
+.case-block p { color: var(--text); font-size: 1rem; }
+.case-block ul { list-style: none; display: grid; gap: .45rem; color: var(--text); font-size: .98rem; }
+.case-block li { position: relative; padding-left: 1.2rem; }
+.case-block li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-400); }
+.case-wide { grid-column: 1 / -1; }
+.case-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; }
+.case-result { padding: 1.2rem 1.3rem; background: #E8F5F3; border-radius: var(--radius-s); border-left: 4px solid var(--teal-400); }
+.case-lessons { padding: 1.2rem 1.3rem; background: rgba(246, 118, 8, .07); border-radius: var(--radius-s); border-left: 4px solid var(--orange); }
+
+/* ---------- Value ---------- */
+.value { width: min(1200px, 90%); margin: 0 auto clamp(3rem, 6vw, 5rem); position: relative; overflow: hidden; border-radius: var(--radius-l); color: #fff; box-shadow: var(--shadow-m);
+  background: radial-gradient(70% 140% at 100% 0%, rgba(246, 118, 8, .55), transparent 60%), linear-gradient(135deg, var(--ink), var(--teal-900)); }
+.value-inner { padding: clamp(2.2rem, 5vw, 4rem); }
+.value h2 { color: #fff; font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 1rem; }
+.value p { color: #C9DCE0; max-width: 56ch; margin-bottom: 1.4rem; }
+.value ul { list-style: none; display: grid; gap: .6rem; margin-bottom: 2rem; }
+.value li { position: relative; padding-left: 1.6rem; font-weight: 600; }
+.value li::before { content: "✓"; position: absolute; left: 0; color: var(--orange-light); font-weight: 800; }
+.value .cta-btn { background: #fff; color: var(--teal-900); }
+.value .cta-btn:hover { background: var(--orange-light); color: #fff; }
+
+@media (max-width: 860px) {
+  .profile, .expertise { grid-template-columns: 1fr; }
+  .case-body, .case-wide ul { grid-template-columns: 1fr; }
+}

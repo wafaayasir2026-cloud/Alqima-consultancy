@@ -1,0 +1,287 @@
+/* ==========================================================================
+   ALQIMA CONSULTING — Global styles (loaded on every page)
+   Brand palette (unchanged):
+   #FC931F light orange · #F67608 orange · #020C0F ink · #053A41 teal-900
+   #044F58 teal-800 · #1C7C84 teal-600 · #2A9DA6 teal-400
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --orange-light: #FC931F;
+  --orange: #F67608;
+  --ink: #020C0F;
+  --teal-900: #053A41;
+  --teal-800: #044F58;
+  --teal-600: #1C7C84;
+  --teal-400: #2A9DA6;
+
+  --paper: #F3F7F7;
+  --surface: #FFFFFF;
+  --text: #2B3B3F;
+  --text-soft: #5B6B6F;
+  --line: rgba(5, 58, 65, 0.12);
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --shadow-s: 0 1px 2px rgba(2, 12, 15, .06), 0 6px 18px rgba(2, 12, 15, .06);
+  --shadow-m: 0 2px 4px rgba(2, 12, 15, .05), 0 18px 40px rgba(2, 12, 15, .12);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --header-h: 84px;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--teal-900);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; transition: color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease); }
+
+:focus-visible {
+  outline: 3px solid var(--orange-light);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--orange); color: #fff; }
+
+/* ---------- Shared layout helpers ---------- */
+.container { width: min(1200px, 90%); margin-inline: auto; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--font-body);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: var(--orange);
+  background: rgba(246, 118, 8, .1);
+  padding: .35rem .85rem .35rem .7rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+}
+.section-label::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+.about-btn, .details-btn, .cta-btn, .submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 1rem 1.7rem;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+}
+
+.about-btn, .cta-btn, .primary-btn, .submit-btn {
+  background: linear-gradient(135deg, var(--orange-light), var(--orange));
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(246, 118, 8, .65);
+}
+.about-btn:hover, .cta-btn:hover, .primary-btn:hover, .submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -8px rgba(246, 118, 8, .75);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Header — light glass so the logo's white background blends in
+   ========================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 5%;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo a { display: block; width: 172px; height: 78px; overflow: hidden; }
+.logo img {
+  width: 190px; height: 190px; max-width: none;
+  margin: -47px 0 0 -4px;
+}
+
+nav ul { display: flex; align-items: center; list-style: none; gap: .35rem; }
+
+nav ul li a {
+  position: relative;
+  display: block;
+  padding: .55rem 1.05rem;
+  font-size: .97rem;
+  font-weight: 600;
+  color: var(--teal-900);
+  border-radius: 999px;
+}
+nav ul li a:hover { background: rgba(5, 58, 65, .07); color: var(--teal-800); }
+nav ul li a.active,
+nav ul li a[aria-current="page"] { background: var(--teal-900); color: #fff; }
+
+/* ==========================================================================
+   Floating WhatsApp button (injected by java/java.js on every page)
+   ========================================================================== */
+.wa-float {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 0;
+  color: #fff;
+}
+
+.wa-float__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 10px 28px -6px rgba(37, 211, 102, .7), 0 2px 6px rgba(0, 0, 0, .2);
+}
+.wa-float__btn svg { width: 32px; height: 32px; fill: currentColor; }
+.wa-float__btn::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: wa-ring 2.4s ease-out 3;
+  pointer-events: none;
+}
+@keyframes wa-ring {
+  0%   { transform: scale(1);   opacity: .8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.wa-float__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--teal-900);
+  background: #fff;
+  border-radius: 999px 0 0 999px;
+  box-shadow: var(--shadow-s);
+  transition: max-width .35s var(--ease), padding .35s var(--ease);
+  margin-right: -26px;
+}
+.wa-float:hover .wa-float__label,
+.wa-float:focus-within .wa-float__label {
+  max-width: 260px;
+  padding: .8rem 2rem .8rem 1.2rem;
+}
+.wa-float:hover .wa-float__btn { transform: scale(1.06); }
+
+/* Small per-card WhatsApp link (services listing) */
+.wa-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .85rem;
+  font-size: .9rem;
+  font-weight: 700;
+  color: #128C4A;
+}
+.wa-card-link svg { width: 18px; height: 18px; fill: currentColor; }
+.wa-card-link:hover { color: #0B6B37; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Footer (works for both <footer> and <footer class="footer">)
+   ========================================================================== */
+footer {
+  position: relative;
+  background: var(--ink);
+  color: #9FB3B8;
+  padding: 4rem 5% 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+footer::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal-600), var(--orange-light), var(--teal-600));
+}
+
+.footer-contact { margin-bottom: 1.8rem; }
+.footer-contact h4 { color: #fff; font-size: 1.25rem; margin-bottom: .8rem; }
+.footer-contact p { font-size: .98rem; margin-bottom: .2rem; }
+footer p { font-size: .92rem; }
+.footer-note { margin-top: .4rem; color: var(--teal-400); font-style: italic; }
+
+footer.footer { text-align: left; padding: 4rem 0 1.6rem; }
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; padding-bottom: 2.2rem; }
+.footer-brand { flex: 1 1 260px; }
+.footer-brand .logo, .footer-brand a.logo {
+  display: inline-block; font-family: var(--font-display);
+  font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: .6rem;
+}
+.footer-brand .logo span { color: var(--orange); }
+.footer-brand p { color: #9FB3B8; }
+.footer-bottom { text-align: center; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .9rem; }
+
+/* ---------- Responsive header ---------- */
+@media (max-width: 720px) {
+  :root { --header-h: 64px; }
+  header { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding: .3rem 4%; gap: .2rem .5rem; }
+  .logo a { width: 106px; height: 48px; }
+  .logo img { width: 118px; height: 118px; margin: -30px 0 0 -2px; }
+  nav ul { gap: 0; }
+  nav ul li a { padding: .4rem .5rem; font-size: .82rem; }
+  .wa-float__btn { width: 56px; height: 56px; }
+  .wa-float__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}

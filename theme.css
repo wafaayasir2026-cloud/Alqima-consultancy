@@ -1,0 +1,50 @@
+.lang{font:600 .85rem var(--font-body);color:var(--teal-900);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .7rem}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--teal-900);color:#fff;font-size:1.3rem}
+.field{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:min(960px,92%);margin:2.5rem auto;text-align:center}
+.field figcaption{font:700 1rem var(--font-display);color:var(--teal-900)}
+.field svg{width:100%;max-width:220px;margin:auto;display:block}
+.drop{animation:drop 2.8s ease-in-out infinite}.bob{animation:drop 3.2s ease-in-out infinite}
+.beat{animation:beat 1.8s ease-in-out infinite;transform-origin:60px 18px}
+@keyframes drop{50%{transform:translateY(6px)}}@keyframes beat{50%{transform:scale(1.18)}}
+.body-img{overflow:hidden;border-radius:var(--radius-l)}.body-img img{animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.1)}}
+.js-in{opacity:0;transform:translateY(20px);transition:.7s var(--ease)}.js-in.on{opacity:1;transform:none}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4{font-family:Tahoma,"Segoe UI",sans-serif;letter-spacing:0}
+@media(max-width:720px){
+header{flex-wrap:wrap}.burger{display:block}.lang{margin-inline-start:auto}
+header nav{display:none;order:4;width:100%}header nav.open{display:block}
+header nav ul{flex-direction:column;align-items:stretch;padding:.5rem 0}header nav ul li a{font-size:1rem;padding:.8rem 1rem}
+.field{gap:.4rem}.field figcaption{font-size:.85rem}
+.about-btn,.cta-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.js-in{opacity:1;transform:none}}
+
+/* ===== Redesign: deep green theme ===== */
+:root{--teal-900:#073B36;--teal-800:#0B4A45;--paper:#F5F8F7;--radius-l:14px;--radius-m:12px}
+.body,.about-banner,.products-banner,.portfolio-banner,.contact-hero,.service-detail-hero{background:radial-gradient(circle at 8% 100%,rgba(246,118,8,.4),transparent 32%),radial-gradient(circle at 92% 10%,rgba(42,157,166,.5),transparent 40%),#0B4A45;color:#fff}
+.body::before,.body::after{display:none}
+header{background:#fff}
+nav ul li a.active,nav ul li a[aria-current=page]{background:none;color:var(--teal-900);box-shadow:inset 0 -3px var(--orange);border-radius:0}
+.cta-btn,.about-btn,.submit-btn,.primary-btn{border-radius:8px}
+.top-btn{border:1.5px solid var(--orange);color:var(--orange);border-radius:8px;padding:.45rem 1rem;font-weight:700;font-size:.9rem}
+.body{padding:3.5rem 5% 7rem}
+.body-text{max-width:1040px;grid-template-areas:"title image" "copy image" "btns image";gap:1.2rem 3rem}
+.body-text h1{font-size:clamp(2.3rem,4.4vw,3.6rem);color:#fff}
+.hero-btns{grid-area:btns;display:flex;flex-wrap:wrap;gap:.8rem;align-self:start}
+.ghost{border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:.7rem 1.4rem;font-weight:700;color:#fff}
+.body-img{overflow:visible;padding:8px;background:rgba(255,255,255,.14);border-radius:18px}
+.body-img::before{inset:-10px -10px 45% 45%;background:var(--orange);border:0;z-index:-1}
+.body-img img{animation:none;aspect-ratio:4/3;object-fit:cover}
+.field{position:relative;z-index:2;margin:-4.5rem auto 2rem;width:min(1040px,92%);gap:1.2rem}
+.field figure,.svc>div{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s);padding:1.2rem}
+.field svg{max-width:100px}.field small{display:block;font-size:.85rem;color:var(--text-soft)}
+.previwe{max-width:1040px;margin-inline:auto}
+.featured-service{background:#fff;text-align:center}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1040px;margin:2rem auto;text-align:start}
+.svc i{font-style:normal;font-size:1.8rem}.svc h3{font-size:1.05rem;margin:.4rem 0}.svc p{font-size:.88rem;margin:0}
+.service-card,.offer-card{border-radius:14px}
+@media(max-width:720px){
+.body{padding:2rem 5% 5rem}.body-text{grid-template-columns:1fr;grid-template-areas:"title" "copy" "btns" "image"}
+.top-btn{display:none}
+.field{grid-template-columns:1fr;margin-top:-3rem}.svc{grid-template-columns:1fr 1fr}
+}
